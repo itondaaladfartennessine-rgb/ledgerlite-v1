@@ -7,9 +7,8 @@ from ledgerlite.parser import parse_statement_csv
 import pytest
 
 @pytest.fixture
-def export_target():
-    tmp_path = "/tmp/ledgerlite_export_shared.csv"
-    return tmp_path
+def export_target(tmp_path):
+    return tmp_path / "export.csv"
 
 
 def _read_ids(path):
